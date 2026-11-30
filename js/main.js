@@ -50,6 +50,14 @@
   const loader = document.getElementById("hero-loader");
   const loaderPct = document.getElementById("hero-loader-pct");
   const nav = document.getElementById("nav");
+  // menu mobile
+  const burger = nav.querySelector(".nav-burger");
+  if (burger) {
+    const setOpen = (o) => { nav.classList.toggle("is-open", o); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fechar menu" : "Abrir menu"); };
+    burger.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    nav.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  }
 
   // build scene nodes
   const sceneEls = SCENES.map((s) => {
@@ -127,14 +135,42 @@
     canvas.height = Math.round(canvas.clientHeight * dpr);
     needsDraw = true;
   }
+  // Ecrãs verticais (telemóvel): em vez de cortar o vídeo 16:9 até ficar só o centro,
+  // mostra ~62% da largura numa faixa nítida e preenche cima/baixo com o mesmo frame desfocado.
+  const PORTRAIT_VISIBLE = 0.62;
+  const blurC = document.createElement("canvas"), blurX = blurC.getContext("2d");
+  const bandC = document.createElement("canvas"), bandX = bandC.getContext("2d");
   function draw(i) {
     const k = nearestLoaded(i);
     if (k < 0) return;
     const img = images[k];
+    const iw = img.naturalWidth, ih = img.naturalHeight;
     const cw = canvas.width, ch = canvas.height;
-    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);   // cover
-    const w = img.naturalWidth * s, h = img.naturalHeight * s;
-    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    const cover = Math.max(cw / iw, ch / ih);
+    const fit = cw / (iw * PORTRAIT_VISIBLE);
+    if (fit >= cover) {                                   // horizontal / tablet: cover normal
+      const w = iw * cover, h = ih * cover;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      return;
+    }
+    // fundo: frame em cover, reduzido e ampliado (desfoque barato) e escurecido
+    blurC.width = Math.max(8, Math.round(cw / 28)); blurC.height = Math.max(8, Math.round(ch / 28));
+    const bw = iw * cover / 28, bh = ih * cover / 28;
+    blurX.drawImage(img, (blurC.width - bw) / 2, (blurC.height - bh) / 2, bw, bh);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(blurC, 0, 0, cw, ch);
+    ctx.fillStyle = "rgba(8,9,11,.35)"; ctx.fillRect(0, 0, cw, ch);
+    // faixa nítida com as pontas esbatidas
+    const w = iw * fit, h = ih * fit, y = Math.round((ch - h) * 0.46);
+    bandC.width = cw; bandC.height = Math.round(h);
+    bandX.globalCompositeOperation = "source-over";
+    bandX.drawImage(img, (cw - w) / 2, 0, w, h);
+    const g = bandX.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.16, "#000");
+    g.addColorStop(0.84, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
+    bandX.globalCompositeOperation = "destination-in";
+    bandX.fillStyle = g; bandX.fillRect(0, 0, cw, h);
+    ctx.drawImage(bandC, 0, y);
   }
 
   /* ------------------------------------------------------------------ scroll → frame */

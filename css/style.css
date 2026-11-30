@@ -252,3 +252,27 @@ p{margin:0}
 .hero-equip-t{font-family:var(--f-display);font-weight:800;font-size:.98rem}
 .hero-equip-t b{color:var(--red);margin-left:4px}
 @media (max-width:640px){.hero-equip{bottom:auto;top:84px;padding:9px 12px}.hero-equip-t{font-size:.86rem}}
+
+/* ---- menu mobile ---- */
+.nav-burger{display:none;width:42px;height:42px;margin-left:6px;border:0;border-radius:6px;background:rgba(255,255,255,.08);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+.nav.is-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.is-open .nav-burger span:nth-child(2){opacity:0}
+.nav.is-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav.is-open{background:rgba(12,13,15,.95)}
+  .nav.is-open .nav-links{display:flex;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px;border-radius:8px;background:rgba(12,13,15,.97);border:1px solid rgba(255,255,255,.08)}
+  .nav.is-open .nav-links a{font-size:1rem;padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.06);opacity:1}
+  .nav.is-open .nav-links a:last-child{border-bottom:0;color:var(--yellow,#f5c400)}
+}
+/* ---- áreas de toque no telemóvel ---- */
+@media (max-width:640px){
+  footer a,.contactos a{display:inline-block;padding:8px 0}
+}
+/* ---- animação em ecrã vertical: textos na zona de baixo, fora da faixa do vídeo ---- */
+@media (orientation:portrait) and (max-width:900px){
+  .scene{top:auto;bottom:6vh}
+  .scene-big{font-size:clamp(1.9rem,8.4vw,2.6rem)}
+  .scene-stat .num{font-size:clamp(3.6rem,19vw,5rem)}
+}
