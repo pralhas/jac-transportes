@@ -3,9 +3,13 @@
   "use strict";
 
   /* ------------------------------------------------------------------ config */
-  const FRAME_COUNT = 706;
+  // Telemóvel na vertical: vídeo próprio 9:16 (kling/intro_JACunha_seedance_mobile.mp4) em frames-mobile/.
+  // Computador / horizontal: vídeo 16:9 (kling/intro_JACunha_seedance.mp4) em frames/.
+  const MOBILE = matchMedia("(orientation: portrait) and (max-width: 900px)").matches;
+  const FRAME_COUNT = MOBILE ? 721 : 706;
   const FRAMES_VERSION = 12;  // bump after re-rendering frames so browsers don't show cached ones
-  const framePath = (i) => `frames/f_${String(i + 1).padStart(4, "0")}.webp?v=${FRAMES_VERSION}`;
+  const FRAMES_DIR = MOBILE ? "frames-mobile" : "frames";
+  const framePath = (i) => `${FRAMES_DIR}/f_${String(i + 1).padStart(4, "0")}.webp?v=${FRAMES_VERSION}`;
 
   // Scene text keyed to Blender frame ranges (see storyboard / timeline markers).
   // DEMO numbers — adjust with the company.
@@ -21,7 +25,10 @@
     { from: 590, to: 607, type: "stat", eyebrow: "Temperatura controlada", num: 6, lbl: "países com saídas semanais" },
     { from: 629, to: 663, type: "big", eyebrow: "Transportes especiais · Novo", text: "Porta-máquinas rebaixado para cargas indivisíveis." },
   ];
-  const FINAL_FROM = 667;
+  // o vídeo vertical tem outro ritmo: os mesmos textos, nos momentos equivalentes (mesma ordem que SCENES)
+  const SCENES_MOBILE = [[75, 156], [168, 222], [227, 300], [306, 410], [415, 455], [460, 495], [502, 545], [550, 590], [625, 665]];
+  if (MOBILE) SCENES.forEach((sc, k) => { [sc.from, sc.to] = SCENES_MOBILE[k]; });
+  const FINAL_FROM = MOBILE ? 680 : 667;
 
   /* ------------------------------------------------------------------ smooth scroll */
   let lenis = null;
