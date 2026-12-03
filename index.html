@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 <!--
@@ -308,11 +308,31 @@
         <div><h3>Ambiente</h3><p>Motores Euro 6, condução eficiente e otimização de rotas para reduzir quilómetros em vazio.</p></div>
         <div><h3>Qualidade</h3><p>Processos documentados do pedido à entrega e registo de cada viagem.</p></div>
       </div>
-      <div class="certs" aria-label="Certificações">
-        <div class="ph ph-cert" data-ph="Logótipo de certificação (ex.: ISO 9001), se existir"></div>
-        <div class="ph ph-cert" data-ph="Licença IMT nacional e internacional"></div>
-        <div class="ph ph-cert" data-ph="Certificação ATP (frio)"></div>
-      </div>
+      <!-- Logótipos oficiais: Portugal 2020 (portugal2020.pt, kit de marca) e PME Líder 2025 (iapmei.pt).
+           ISO 9001, IMT e ATP são selos de texto provisórios: trocar pelos logótipos do organismo certificador /
+           do IMT quando a empresa confirmar e enviar os ficheiros. Confirmar também PME Líder e Portugal 2020. -->
+      <ul class="certs" aria-label="Certificações e apoios" data-demo>
+        <li class="cert">
+          <div class="cert-logo cert-badge"><b>ISO</b><span>9001</span></div>
+          <p>Sistema de gestão da qualidade</p>
+        </li>
+        <li class="cert">
+          <div class="cert-logo cert-badge"><b>IMT</b><span>Licença</span></div>
+          <p>Licença nacional e comunitária</p>
+        </li>
+        <li class="cert">
+          <div class="cert-logo cert-badge"><b>ATP</b><span>Frio</span></div>
+          <p>Equipamentos de temperatura controlada</p>
+        </li>
+        <li class="cert">
+          <div class="cert-logo"><img src="assets/img/certs/pme-lider-2025.png" alt="PME Líder 2025" width="230" height="230" loading="lazy"></div>
+          <p>Estatuto PME Líder · IAPMEI</p>
+        </li>
+        <li class="cert">
+          <div class="cert-logo"><img src="assets/img/certs/portugal2020.svg" alt="Portugal 2020" width="508" height="174" loading="lazy"></div>
+          <p>Projeto cofinanciado · Portugal 2020</p>
+        </li>
+      </ul>
     </div>
   </section>
 
