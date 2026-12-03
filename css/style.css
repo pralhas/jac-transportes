@@ -276,3 +276,25 @@ p{margin:0}
   .scene-big{font-size:clamp(1.9rem,8.4vw,2.6rem)}
   .scene-stat .num{font-size:clamp(3.6rem,19vw,5rem)}
 }
+
+/* ---------- seletor de língua (PT ativo; EN/ES/FR preparados, ainda sem páginas) ---------- */
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:6px;height:42px;padding:0 10px;border:1px solid rgba(255,255,255,.12);border-radius:6px;background:rgba(255,255,255,.06);color:#e8e8e6;font:600 .8rem/1 var(--f-display);letter-spacing:.08em;cursor:pointer;transition:background .2s}
+.lang-btn:hover,.lang.is-open .lang-btn{background:rgba(255,255,255,.14)}
+.lang-ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lang-chev{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .2s}
+.lang.is-open .lang-chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:190px;margin:0;padding:6px;list-style:none;border-radius:8px;background:rgba(12,13,15,.96);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility .18s}
+.lang.is-open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 12px;border-radius:5px;color:#e8e8e6;text-decoration:none;font-size:.9rem}
+.lang-menu a b{font:700 .72rem/1 var(--f-display);letter-spacing:.1em;opacity:.6}
+.lang-menu a[aria-current]{background:rgba(211,18,27,.18)}
+.lang-menu a[aria-current] b{color:var(--red);opacity:1}
+.lang-menu a[aria-disabled]{opacity:.45;cursor:not-allowed}
+.lang-note{padding:8px 12px 4px;font-size:.72rem;color:#9a9a96;border-top:1px solid rgba(255,255,255,.08);margin-top:4px}
+.footer-lang{display:flex;gap:4px}
+.footer-lang a{padding:6px 8px;border-radius:4px;color:var(--muted);text-decoration:none;font:700 .75rem/1 var(--f-display);letter-spacing:.1em}
+.footer-lang a[aria-current]{color:var(--red);background:rgba(211,18,27,.1)}
+.footer-lang a[aria-disabled]{opacity:.5;cursor:not-allowed}
+@media (max-width:900px){.lang{margin-left:auto}.nav-cta{margin-left:0}}
+@media (max-width:640px){.nav{gap:8px;padding-left:12px}.lang-ico{display:none}.lang-btn{padding:0 9px}}

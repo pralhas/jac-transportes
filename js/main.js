@@ -263,3 +263,17 @@
   document.querySelectorAll("[data-todo]").forEach((a) =>
     a.addEventListener("click", (e) => { e.preventDefault(); a.textContent = a.dataset.todo === "site-equipamentos" ? "Site de equipamentos em breve" : "Em breve"; }));
 })();
+
+/* seletor de língua: abre/fecha; EN/ES/FR ficam desativados até existirem as páginas (remover data-lang-soon) */
+(() => {
+  const lang = document.getElementById("lang");
+  if (!lang) return;
+  const btn = lang.querySelector(".lang-btn");
+  const setOpen = (o) => { lang.classList.toggle("is-open", o); btn.setAttribute("aria-expanded", o); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!lang.classList.contains("is-open")); });
+  document.addEventListener("click", (e) => { if (!lang.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  document.querySelectorAll("[data-lang-soon]").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+  document.querySelectorAll('.lang-menu a[aria-current], .footer-lang a[aria-current]').forEach((a) =>
+    a.addEventListener("click", (e) => { e.preventDefault(); setOpen(false); }));
+})();
