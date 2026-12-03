@@ -3,25 +3,25 @@
   "use strict";
 
   /* ------------------------------------------------------------------ config */
-  const FRAME_COUNT = 720;
-  const FRAMES_VERSION = 11;  // bump after re-rendering frames so browsers don't show cached ones
+  const FRAME_COUNT = 706;
+  const FRAMES_VERSION = 12;  // bump after re-rendering frames so browsers don't show cached ones
   const framePath = (i) => `frames/f_${String(i + 1).padStart(4, "0")}.webp?v=${FRAMES_VERSION}`;
 
   // Scene text keyed to Blender frame ranges (see storyboard / timeline markers).
   // DEMO numbers — adjust with the company.
   const SCENES = [
-    { from: 76, to: 159, type: "big", text: "Transporte rodoviário de mercadorias desde 2002." },
-    { from: 171, to: 226, type: "big", eyebrow: "Sede · Sandiães, Ponte de Lima", text: "Frota própria. Licença nacional e internacional.", coords: "41.6506° N · 8.5720° W" },
-    { from: 231, to: 290, type: "big", text: "Um só operador, do carregamento à entrega." },
-    { from: 302, to: 440, type: "big", text: "Carga geral, frigorífico e transportes especiais.", sub: "FTL e LTL · Portugal e Europa" },
-    // frame numbers are on the 30 s / 720-frame timeline (blender/scripts/retime.py)
-    { from: 461, to: 506, type: "stat", eyebrow: "Carga geral · FTL e LTL", num: 120, lbl: "tratores próprios" },
-    { from: 512, to: 543, type: "stat", eyebrow: "Carga geral · FTL e LTL", num: 14, suffix: " M", lbl: "km por ano" },
-    { from: 565, to: 600, type: "big", eyebrow: "Temperatura controlada", text: "−25 °C a +25 °C, registados em toda a viagem." },
-    { from: 602, to: 619, type: "stat", eyebrow: "Temperatura controlada", num: 6, lbl: "países com saídas semanais" },
-    { from: 641, to: 676, type: "big", eyebrow: "Transportes especiais · Novo", text: "Porta-máquinas rebaixado para cargas indivisíveis." },
+    { from: 75, to: 156, type: "big", text: "Transporte rodoviário de mercadorias desde 2002." },
+    { from: 168, to: 222, type: "big", eyebrow: "Sede · Sandiães, Ponte de Lima", text: "Frota própria. Licença nacional e internacional.", coords: "41.6506° N · 8.5720° W" },
+    { from: 227, to: 284, type: "big", text: "Um só operador, do carregamento à entrega." },
+    { from: 296, to: 431, type: "big", text: "Carga geral, frigorífico e transportes especiais.", sub: "FTL e LTL · Portugal e Europa" },
+    // frame numbers are on the 706-frame timeline of kling/intro_JACunha_seedance.mp4 (old 720-frame values x 706/720)
+    { from: 452, to: 496, type: "stat", eyebrow: "Carga geral · FTL e LTL", num: 120, lbl: "tratores próprios" },
+    { from: 502, to: 532, type: "stat", eyebrow: "Carga geral · FTL e LTL", num: 14, suffix: " M", lbl: "km por ano" },
+    { from: 554, to: 588, type: "big", eyebrow: "Temperatura controlada", text: "−25 °C a +25 °C, registados em toda a viagem." },
+    { from: 590, to: 607, type: "stat", eyebrow: "Temperatura controlada", num: 6, lbl: "países com saídas semanais" },
+    { from: 629, to: 663, type: "big", eyebrow: "Transportes especiais · Novo", text: "Porta-máquinas rebaixado para cargas indivisíveis." },
   ];
-  const FINAL_FROM = 680;
+  const FINAL_FROM = 667;
 
   /* ------------------------------------------------------------------ smooth scroll */
   let lenis = null;
